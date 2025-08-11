@@ -20,5 +20,5 @@ setuptools==69.5.1
 soupsieve==2.5
 urllib3==2.2.1
 Werkzeug==3.0.3
-yarg==0.1.9
+yarg==0.1.10
 zipp==3.19.2
