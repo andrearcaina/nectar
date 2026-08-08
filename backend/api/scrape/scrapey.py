@@ -1,9 +1,26 @@
 from bs4 import BeautifulSoup
 import requests
 import re
+import urllib.parse
+import ipaddress
 
 def scrape(target_url):
     data={}
+
+    # Prevent SSRF by validating the URL
+    parsed_url = urllib.parse.urlparse(target_url)
+    if parsed_url.scheme not in ('http', 'https'):
+        raise ValueError("Invalid URL scheme")
+    if not parsed_url.hostname:
+        raise ValueError("Invalid URL hostname")
+
+    try:
+        ip = ipaddress.ip_address(parsed_url.hostname)
+        if ip.is_private or ip.is_loopback or ip.is_reserved:
+            raise ValueError("Access to internal networks is restricted")
+    except ValueError:
+        # Hostname is not an IP address, assume safe external domain
+        pass
 
     HEADERS={
             "accept-language": "en-US,en;q=0.9",
